@@ -1,0 +1,12 @@
+# 練習用の端末の bash の設定
+[ -f /etc/profile ] && . /etc/profile
+export PS1='\[\e[32m\]learner\[\e[0m\]:\[\e[34m\]\w\[\e[0m\] $ '
+alias ls='ls --color=auto'
+alias ll='ls -la'
+# 実環境ラボの採点: check <ラボの ID>
+check() { bash /opt/site/scripts/check.sh "$@"; }
+if [ -z "$DD_WELCOMED" ]; then
+  export DD_WELCOMED=1
+  echo -e "\e[90m練習用のコンテナの中の端末です。ここでの操作は手元のパソコンに影響しません（workspace/ だけを共有）。\e[0m"
+  echo -e "\e[90m実環境ラボの採点は check <ラボの ID> です（例: check ch01-lab1）。\e[0m"
+fi

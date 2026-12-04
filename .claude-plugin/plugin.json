@@ -1,0 +1,22 @@
+{
+  "name": "learning-code",
+  "displayName": "LearningCode",
+  "version": "0.1.0",
+  "description": "1 つの技術（Terraform、Git、Docker、AWS の各サービスなど）を基礎から内部の仕組み・運用まで徹底的に学ぶ、VS Code 風のローカル学習サイト（Docusaurus）を作る。小・中・まとめのテスト、擬似ターミナル、Docker の中の実環境の端末と採点付きのラボを含む",
+  "license": "MIT",
+  "keywords": [
+    "learning",
+    "docusaurus",
+    "quiz",
+    "terminal",
+    "hands-on",
+    "japanese"
+  ],
+  "author": {
+    "name": "katsuooic",
+    "url": "https://github.com/katsuooic"
+  },
+  "icon": ".claude-plugin/icon.png",
+  "homepage": "https://github.com/katsuooic/LearningCode",
+  "repository": "https://github.com/katsuooic/LearningCode"
+}

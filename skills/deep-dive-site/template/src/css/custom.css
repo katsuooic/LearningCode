@@ -1,0 +1,475 @@
+/* VS Code 風の見た目（暗い配色は Dark Modern、明るい配色は Light Modern に近い色）。
+   アイコンは Codicons（CC BY 4.0、https://github.com/microsoft/vscode-codicons）。Microsoft のロゴと製品名は使わない */
+
+:root {
+  --vsc-activity-w: 48px;
+  --vsc-status-h: 22px;
+  --vsc-panel-h: 34vh;
+  --vsc-panel-w: 420px;
+  --vsc-editor-bg: #ffffff;
+  --vsc-sidebar-bg: #f8f8f8;
+  --vsc-activity-bg: #f8f8f8;
+  --vsc-panel-header: #f3f3f3;
+  --vsc-border: #e5e5e5;
+  --vsc-fg: #3b3b3b;
+  --vsc-muted: #6e7681;
+  --vsc-hover: rgba(0, 0, 0, 0.06);
+  --vsc-selection: #e4f0fb;
+  --vsc-accent: #005fb8;
+  --vsc-blue-text: #005fb8;
+  --vsc-button-bg: #005fb8;
+  --vsc-button-hover: #0258a8;
+  --vsc-button2-bg: #e5e5e5;
+  --vsc-input-bg: #ffffff;
+  --vsc-status-bg: #005fb8;
+  --vsc-tab-inactive: #f8f8f8;
+  --vsc-terminal-bg: #ffffff;
+  --vsc-terminal-fg: #3b3b3b;
+  --vsc-green: #2e7d32;
+  --vsc-green-bg: rgba(46, 125, 50, 0.1);
+  --vsc-red: #c72e2e;
+  --vsc-red-bg: rgba(199, 46, 46, 0.08);
+  --vsc-yellow: #9a6700;
+
+  --ifm-color-primary: #005fb8;
+  --ifm-color-primary-dark: #0256a6;
+  --ifm-color-primary-darker: #02519c;
+  --ifm-color-primary-darkest: #014381;
+  --ifm-color-primary-light: #0068ca;
+  --ifm-color-primary-lighter: #006dd4;
+  --ifm-color-primary-lightest: #1a7ee0;
+  --ifm-font-family-base: 'Segoe UI', 'Noto Sans JP', system-ui, -apple-system, sans-serif;
+  --ifm-font-family-monospace: 'Cascadia Code', Consolas, 'Noto Sans Mono', 'Noto Sans JP', monospace;
+  --ifm-font-size-base: 15px;
+  --ifm-line-height-base: 1.75;
+  --ifm-background-color: var(--vsc-editor-bg);
+  --ifm-navbar-height: 35px;
+  --ifm-navbar-padding-vertical: 0;
+  --ifm-code-font-size: 92%;
+  --ifm-global-radius: 3px;
+  --docusaurus-highlighted-code-line-bg: rgba(0, 0, 0, 0.08);
+}
+
+[data-theme='dark'] {
+  --vsc-editor-bg: #1f1f1f;
+  --vsc-sidebar-bg: #181818;
+  --vsc-activity-bg: #181818;
+  --vsc-panel-header: #181818;
+  --vsc-border: #2b2b2b;
+  --vsc-fg: #cccccc;
+  --vsc-muted: #9d9d9d;
+  --vsc-hover: rgba(255, 255, 255, 0.06);
+  --vsc-selection: #04395e;
+  --vsc-accent: #0078d4;
+  --vsc-blue-text: #4daafc;
+  --vsc-button-bg: #0078d4;
+  --vsc-button-hover: #026ec1;
+  --vsc-button2-bg: #313131;
+  --vsc-input-bg: #313131;
+  --vsc-status-bg: #0078d4;
+  --vsc-tab-inactive: #181818;
+  --vsc-terminal-bg: #181818;
+  --vsc-terminal-fg: #cccccc;
+  --vsc-green: #89d185;
+  --vsc-green-bg: rgba(137, 209, 133, 0.1);
+  --vsc-red: #f48771;
+  --vsc-red-bg: rgba(244, 135, 113, 0.1);
+  --vsc-yellow: #cca700;
+
+  --ifm-color-primary: #4daafc;
+  --ifm-color-primary-dark: #2d9afc;
+  --ifm-color-primary-darker: #1d92fb;
+  --ifm-color-primary-darkest: #047ae6;
+  --ifm-color-primary-light: #6dbafd;
+  --ifm-color-primary-lighter: #7dc2fd;
+  --ifm-color-primary-lightest: #addafe;
+  --ifm-font-color-base: #cccccc;
+  --ifm-heading-color: #e7e7e7;
+  --ifm-background-color: var(--vsc-editor-bg);
+  --ifm-background-surface-color: var(--vsc-sidebar-bg);
+  --ifm-toc-border-color: var(--vsc-border);
+  --ifm-table-stripe-background: rgba(255, 255, 255, 0.02);
+  --ifm-table-border-color: var(--vsc-border);
+  --ifm-code-background: #2b2b2b;
+  --docusaurus-highlighted-code-line-bg: rgba(255, 255, 255, 0.1);
+}
+
+/* ===== 全体の配置: 左にアクティビティバー、下にステータスバー ===== */
+body {
+  padding-left: var(--vsc-activity-w);
+  padding-bottom: var(--vsc-status-h);
+  background: var(--vsc-editor-bg);
+  color: var(--vsc-fg);
+}
+html[data-dd-panel-open]:not([data-dd-panel-right]) body { padding-bottom: calc(var(--vsc-status-h) + var(--vsc-panel-h)); }
+html[data-dd-panel-open][data-dd-panel-right] body { padding-right: var(--vsc-panel-w); }
+
+/* タイトルバー（ナビゲーションバー） */
+.navbar {
+  background: var(--vsc-activity-bg);
+  border-bottom: 1px solid var(--vsc-border);
+  box-shadow: none;
+  font-size: 13px;
+}
+.navbar__title { font-weight: 400; font-size: 13px; }
+.navbar__brand { margin-right: 0; }
+
+.dd-activity {
+  position: fixed;
+  top: 0;
+  left: 0;
+  bottom: var(--vsc-status-h);
+  width: var(--vsc-activity-w);
+  background: var(--vsc-activity-bg);
+  border-right: 1px solid var(--vsc-border);
+  display: flex;
+  flex-direction: column;
+  z-index: 300;
+}
+.dd-activity-item {
+  height: 48px;
+  width: 100%;
+  border: none;
+  background: none;
+  color: var(--vsc-muted);
+  cursor: pointer;
+  border-left: 2px solid transparent;
+}
+.dd-activity-item .codicon { font-size: 24px; }
+.dd-activity-item:hover,
+.dd-activity-item.is-active { color: var(--vsc-fg); }
+.dd-activity-item.is-active { border-left-color: var(--vsc-accent); }
+
+.dd-status {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: var(--vsc-status-h);
+  background: var(--vsc-status-bg);
+  color: #fff;
+  font-size: 12px;
+  display: flex;
+  align-items: center;
+  padding: 0 6px;
+  z-index: 400;
+}
+.dd-status-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 0 8px;
+  height: 100%;
+  color: #fff;
+  background: none;
+  border: none;
+  font: inherit;
+  cursor: default;
+}
+button.dd-status-item { cursor: pointer; }
+button.dd-status-item:hover { background: rgba(255, 255, 255, 0.12); }
+.dd-status-item .codicon { font-size: 14px; }
+.dd-status-spacer { flex: 1; }
+
+/* ===== エクスプローラー（サイドバー） ===== */
+.theme-doc-sidebar-container {
+  background: var(--vsc-sidebar-bg);
+  border-right: 1px solid var(--vsc-border) !important;
+}
+html[data-dd-hide-explorer] .theme-doc-sidebar-container { display: none; }
+.theme-doc-sidebar-menu::before {
+  content: 'エクスプローラー';
+  display: block;
+  padding: 6px 12px 6px 20px;
+  font-size: 11px;
+  letter-spacing: 0.05em;
+  color: var(--vsc-muted);
+}
+.menu { padding: 0.25rem 0 !important; font-size: 13px; }
+.menu__list .menu__list { padding-left: 10px; }
+.menu__link {
+  border-radius: 0;
+  padding: 2px 8px 2px 14px;
+  line-height: 22px;
+  color: var(--vsc-fg);
+}
+.menu__link:hover { background: var(--vsc-hover); color: var(--vsc-fg); }
+.menu__link--active:not(.menu__link--sublist) {
+  background: var(--vsc-selection);
+  color: var(--vsc-fg);
+  outline: 1px solid var(--vsc-accent);
+  outline-offset: -1px;
+}
+.menu__link:not(.menu__link--sublist)::before,
+.menu__caret::before,
+.menu__link--sublist-caret::before {
+  font-family: codicon;
+  -webkit-font-smoothing: antialiased;
+}
+.menu__link:not(.menu__link--sublist)::before {
+  content: '\eb1d';
+  margin-right: 6px;
+  color: var(--vsc-blue-text);
+  font-size: 14px;
+}
+.menu__link--sublist::before {
+  font-family: codicon;
+  content: '\eaf7';
+  margin-right: 6px;
+  color: #dcb67a;
+}
+.menu__list-item--collapsed .menu__link--sublist::before { content: '\ea83'; }
+.menu__link--sublist-caret::after,
+.menu__caret::before { opacity: 0.6; }
+
+/* ===== エディターのタブとパンくずリスト ===== */
+.dd-tabs {
+  display: flex;
+  overflow-x: auto;
+  background: var(--vsc-tab-inactive);
+  border-bottom: 1px solid var(--vsc-border);
+  margin: -1rem calc(-1 * var(--ifm-spacing-horizontal)) 0.5rem;
+  scrollbar-width: thin;
+}
+.dd-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0 10px;
+  height: 35px;
+  font-size: 13px;
+  color: var(--vsc-muted);
+  border-right: 1px solid var(--vsc-border);
+  border-top: 1px solid transparent;
+  white-space: nowrap;
+  text-decoration: none !important;
+}
+.dd-tab:hover { color: var(--vsc-fg); }
+.dd-tab.is-active {
+  background: var(--vsc-editor-bg);
+  color: var(--vsc-fg);
+  border-top-color: var(--vsc-accent);
+}
+.dd-tab .codicon-markdown { color: var(--vsc-blue-text); }
+.dd-tab-label { max-width: 14rem; overflow: hidden; text-overflow: ellipsis; }
+.dd-tab-close { opacity: 0; border-radius: 3px; padding: 1px; }
+.dd-tab:hover .dd-tab-close,
+.dd-tab.is-active .dd-tab-close { opacity: 1; }
+.dd-tab-close:hover { background: var(--vsc-hover); }
+.breadcrumbs { font-size: 13px; }
+.breadcrumbs__link { background: none !important; padding: 0 4px; color: var(--vsc-muted); }
+.breadcrumbs__item--active .breadcrumbs__link { color: var(--vsc-fg); }
+.breadcrumbs__item:not(:last-child)::after { content: '\eab6'; font-family: codicon; background: none; opacity: 0.6; }
+
+/* ===== アウトライン（右の目次） ===== */
+.table-of-contents::before {
+  content: 'アウトライン';
+  display: block;
+  font-size: 11px;
+  letter-spacing: 0.05em;
+  color: var(--vsc-muted);
+  margin-bottom: 4px;
+}
+.table-of-contents { font-size: 13px; }
+.table-of-contents__link--active { color: var(--vsc-blue-text); }
+
+/* ===== 本文 ===== */
+.markdown h1 { font-size: 1.9rem; }
+.markdown h2 { font-size: 1.4rem; border-bottom: 1px solid var(--vsc-border); padding-bottom: 0.3rem; margin-top: 2.2rem; }
+.markdown h3 { font-size: 1.15rem; }
+.markdown table { font-size: 14px; display: table; width: 100%; }
+.markdown details { background: var(--vsc-sidebar-bg); border-color: var(--vsc-border); }
+pre, code { font-family: var(--ifm-font-family-monospace); }
+.theme-admonition { border-radius: 3px; }
+
+/* ===== パネル（下） ===== */
+.dd-panel {
+  position: fixed;
+  left: var(--vsc-activity-w);
+  right: 0;
+  bottom: var(--vsc-status-h);
+  height: var(--vsc-panel-h);
+  background: var(--vsc-sidebar-bg);
+  border-top: 1px solid var(--vsc-border);
+  z-index: 350;
+  display: flex;
+  flex-direction: column;
+}
+.dd-panel-tabs { display: flex; align-items: center; padding: 0 8px; font-size: 11px; }
+.dd-panel-tabs > button {
+  background: none;
+  border: none;
+  border-bottom: 1px solid transparent;
+  color: var(--vsc-muted);
+  padding: 8px 10px 6px;
+  letter-spacing: 0.05em;
+  cursor: pointer;
+  font: inherit;
+}
+.dd-panel-tabs > button.is-active { color: var(--vsc-fg); border-bottom-color: var(--vsc-fg); }
+.dd-panel-close { margin-left: auto; }
+.dd-panel-body { flex: 1; overflow: auto; padding: 4px 16px; font-size: 13px; }
+.dd-panel-body > div { margin: 0; }
+.dd-badge {
+  display: inline-block;
+  min-width: 18px;
+  padding: 0 5px;
+  border-radius: 9px;
+  background: var(--vsc-button2-bg);
+  color: var(--vsc-fg);
+  text-align: center;
+}
+.dd-problems { list-style: none; padding: 0; margin: 0; }
+.dd-problems li { display: flex; gap: 6px; align-items: center; line-height: 24px; }
+.dd-problems .codicon-error { color: var(--vsc-red); }
+.dd-muted { color: var(--vsc-muted); }
+
+/* ===== コマンドパレット ===== */
+.dd-palette-backdrop { position: fixed; inset: 0; z-index: 500; background: rgba(0, 0, 0, 0.2); }
+.dd-palette {
+  position: absolute;
+  top: 12vh;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(600px, 90vw);
+  background: var(--vsc-sidebar-bg);
+  border: 1px solid var(--vsc-border);
+  border-radius: 6px;
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.4);
+  padding: 6px;
+}
+.dd-palette input {
+  width: 100%;
+  padding: 6px 8px;
+  border: 1px solid var(--vsc-accent);
+  border-radius: 3px;
+  background: var(--vsc-input-bg);
+  color: var(--vsc-fg);
+  font: inherit;
+  outline: none;
+}
+.dd-palette ul { list-style: none; margin: 6px 0 0; padding: 0; max-height: 50vh; overflow-y: auto; }
+.dd-palette li { display: flex; gap: 8px; align-items: center; padding: 3px 8px; border-radius: 3px; cursor: pointer; font-size: 13px; }
+.dd-palette li.is-selected { background: var(--vsc-selection); }
+.dd-palette-label { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.dd-palette-detail { margin-left: auto; color: var(--vsc-muted); font-size: 12px; white-space: nowrap; }
+
+/* ===== 成績のページ ===== */
+.dd-progress table { width: 100%; display: table; font-size: 14px; }
+.dd-state-pass { color: var(--vsc-green); }
+.dd-state-error { color: var(--vsc-red); }
+
+@media (max-width: 996px) {
+  :root { --vsc-activity-w: 0px; }
+  .dd-activity { display: none; }
+  .dd-tabs { display: none; }
+}
+
+/* ===== スクロールバー（VS Code と同じく細く、使うときだけ目立つ） ===== */
+:root { --vsc-scroll-thumb: rgba(100, 100, 100, 0.4); --vsc-scroll-thumb-hover: rgba(100, 100, 100, 0.7); }
+[data-theme='dark'] { --vsc-scroll-thumb: rgba(121, 121, 121, 0.4); --vsc-scroll-thumb-hover: rgba(100, 100, 100, 0.7); }
+.theme-doc-sidebar-container *,
+.table-of-contents,
+.dd-tabs,
+.dd-panel-body,
+.dd-palette ul,
+pre,
+[class*='body'] {
+  scrollbar-width: thin;
+  scrollbar-color: transparent transparent;
+}
+.theme-doc-sidebar-container *:hover,
+.table-of-contents:hover,
+.dd-tabs:hover,
+.dd-panel-body:hover,
+.dd-palette ul:hover,
+pre:hover,
+[class*='body']:hover {
+  scrollbar-color: var(--vsc-scroll-thumb) transparent;
+}
+html { scrollbar-width: thin; scrollbar-color: var(--vsc-scroll-thumb) transparent; }
+::-webkit-scrollbar { width: 3px; height: 3px; }
+::-webkit-scrollbar-thumb { border-radius: 2px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: transparent; }
+:hover::-webkit-scrollbar-thumb { background: var(--vsc-scroll-thumb); }
+::-webkit-scrollbar-thumb:hover { background: var(--vsc-scroll-thumb-hover); }
+html::-webkit-scrollbar-thumb { background: var(--vsc-scroll-thumb); }
+
+/* ===== エクスプローラーの幅を変える境界線 ===== */
+.dd-sash {
+  position: fixed;
+  top: var(--ifm-navbar-height);
+  bottom: var(--vsc-status-h);
+  left: calc(var(--vsc-activity-w) + var(--doc-sidebar-width) - 2px);
+  width: 4px;
+  cursor: col-resize;
+  z-index: 250;
+  transition: background-color 0.1s 0.3s;
+}
+.dd-sash:hover,
+.dd-sash.is-dragging { background: var(--vsc-accent); }
+html:has(.dd-sash.is-dragging) { cursor: col-resize; user-select: none; }
+.theme-doc-sidebar-container, .theme-doc-sidebar-container > div { transition: none !important; }
+
+/* エクスプローラーのスクロールバーは表示しない（ホイール・タッチパッド・キーボードでスクロールできる） */
+.theme-doc-sidebar-container * { scrollbar-width: none !important; }
+.theme-doc-sidebar-container *::-webkit-scrollbar { display: none; }
+
+/* ===== パネルの位置（下・右）と大きさを変える境界線 ===== */
+.dd-panel--right {
+  left: auto;
+  top: var(--ifm-navbar-height);
+  height: auto;
+  width: var(--vsc-panel-w);
+  border-top: none;
+  border-left: 1px solid var(--vsc-border);
+}
+.dd-panel-sash { position: absolute; z-index: 1; transition: background-color 0.1s 0.3s; }
+.dd-panel--bottom .dd-panel-sash { top: -2px; left: 0; right: 0; height: 4px; cursor: row-resize; }
+.dd-panel--right .dd-panel-sash { left: -2px; top: 0; bottom: 0; width: 4px; cursor: col-resize; }
+.dd-panel-sash:hover,
+.dd-panel-sash.is-dragging { background: var(--vsc-accent); }
+html:has(.dd-panel-sash.is-dragging) { user-select: none; }
+html:has(.dd-panel--bottom .dd-panel-sash.is-dragging) { cursor: row-resize; }
+html:has(.dd-panel--right .dd-panel-sash.is-dragging) { cursor: col-resize; }
+.dd-panel-tabs .dd-panel-close + .dd-panel-close { margin-left: 0; }
+
+/* 実環境の端末（xterm.js） */
+.dd-panel-body:has(.dd-xterm) { display: flex; flex-direction: column; }
+.dd-xterm { background: var(--vsc-terminal-bg); padding: 4px 0 0 4px; }
+.dd-xterm .xterm-viewport { scrollbar-width: thin; }
+
+/* エクスプローラーの下端（折りたたみのボタン）を、ステータスバーと下のパネルに重ならない高さにする */
+@media (min-width: 997px) {
+  .theme-doc-sidebar-container [class*='sidebarViewport'] { max-height: calc(100vh - var(--vsc-status-h)); }
+  html[data-dd-panel-open]:not([data-dd-panel-right]) .theme-doc-sidebar-container [class*='sidebarViewport'] {
+    max-height: calc(100vh - var(--vsc-status-h) - var(--vsc-panel-h));
+  }
+}
+
+/* 右のアウトライン（目次）は表示せず、本文を広げる */
+.theme-doc-toc-desktop,
+.theme-doc-toc-mobile { display: none !important; }
+@media (min-width: 997px) {
+  html .row > .col[class*='docItemCol'] { max-width: 100% !important; flex: 1 0 100%; }
+}
+
+/* 本文をエクスプローラーのすぐ右に寄せる（VS Code のエディターと同じく左詰め）。
+   タブは横いっぱいに広げ、読みやすさのため本文の行の長さだけに上限を設ける */
+[class*='docMainContainer'] > .container,
+[class*='docItemWrapper'] {
+  max-width: none !important;
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+}
+.theme-doc-markdown,
+.theme-doc-breadcrumbs,
+.pagination-nav,
+.theme-doc-footer { max-width: 1000px; }
+/* タブをナビゲーションバーのすぐ下に付ける */
+[class*='docMainContainer'] > .container { padding-top: 0 !important; }
+.dd-tabs { margin-top: 0 !important; }
+
+/* 境界線のドラッグ中にページがスクロールしないようにする */
+.dd-sash, .dd-panel-sash { touch-action: none; }

@@ -1,0 +1,7 @@
+{"id": "e2e-test", "title": "E2E 中テスト", "level": "chapter", "page": "/zz-e2e", "questions": [
+ {"type": "single", "q": "一つ選ぶ", "choices": ["単の正解", "単の誤り1", "単の誤り2"], "answer": 0, "exp": "単の解説"},
+ {"type": "multi", "q": "全て選ぶ", "choices": ["複の正解1", "複の正解2", "複の誤り1", "複の誤り2"], "answer": [0, 1], "exp": "複の解説"},
+ {"type": "fill", "q": "入力する", "accept": ["terraform init"], "regex": ["^terraform (-|--)?init$"], "exp": "入の解説"},
+ {"type": "order", "q": "並べ替える", "items": ["順1", "順2", "順3", "順4"], "exp": "順の解説"},
+ {"type": "terminal", "q": "端末で操作する", "scenario": {"steps": [{"task": "ok を出す", "accept": ["echo ok"], "output": ["ok"], "hint": "echo"}]}, "exp": "端の解説"}
+]}

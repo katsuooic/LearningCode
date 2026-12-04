@@ -1,0 +1,15 @@
+{
+  "name": "learning-code",
+  "description": "LearningCode: 技術を徹底的に学ぶ学習サイトを作るプラグイン",
+  "owner": {
+    "name": "katsuooic",
+    "url": "https://github.com/katsuooic"
+  },
+  "plugins": [
+    {
+      "name": "learning-code",
+      "source": "./",
+      "description": "1 つの技術を徹底的に学ぶ、VS Code 風のローカル学習サイトを作る"
+    }
+  ]
+}

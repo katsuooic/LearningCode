@@ -1,0 +1,131 @@
+.quiz {
+  border: 1px solid var(--vsc-border);
+  border-radius: 4px;
+  margin: 1.5rem 0;
+  background: var(--vsc-sidebar-bg);
+}
+.small { border-left: 3px solid var(--vsc-accent); }
+.chapter { border-left: 3px solid var(--vsc-green); }
+.unit { border-left: 3px solid var(--vsc-yellow); }
+.header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px;
+  border-bottom: 1px solid var(--vsc-border);
+  background: var(--vsc-panel-header);
+  font-size: 13px;
+}
+.level { font-weight: 700; text-transform: uppercase; }
+.headerTitle { color: var(--vsc-muted); }
+.count { margin-left: auto; color: var(--vsc-muted); }
+.question { padding: 14px 16px; border-bottom: 1px solid var(--vsc-border); }
+.title { font-weight: 600; margin-bottom: 0.6rem; display: flex; gap: 10px; }
+.number {
+  flex: none;
+  font-family: var(--ifm-font-family-monospace);
+  font-size: 12px;
+  color: var(--vsc-blue-text);
+  padding-top: 2px;
+}
+.note { font-size: 13px; color: var(--vsc-muted); margin: 0 0 0.5rem; }
+.code {
+  font-size: 13px;
+  margin: 0 0 0.8rem;
+  white-space: pre;
+}
+.choices { display: flex; flex-direction: column; gap: 6px; }
+.choice {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  text-align: left;
+  width: 100%;
+  padding: 7px 10px;
+  border: 1px solid var(--vsc-border);
+  border-radius: 3px;
+  background: var(--vsc-editor-bg);
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+.choice:hover:not(:disabled) { background: var(--vsc-hover); border-color: var(--vsc-accent); }
+.choice:disabled { cursor: default; }
+.choiceOn { border-color: var(--vsc-accent); background: var(--vsc-selection); }
+.choiceRight { border-color: var(--vsc-green) !important; background: var(--vsc-green-bg) !important; }
+.choiceWrong { border-color: var(--vsc-red) !important; background: var(--vsc-red-bg) !important; }
+.mark {
+  flex: none;
+  width: 1.4em;
+  font-family: var(--ifm-font-family-monospace);
+  color: var(--vsc-muted);
+}
+.check { flex: none; padding-top: 3px; }
+.submit, .reset, .skip {
+  margin-top: 8px;
+  padding: 4px 12px;
+  border-radius: 2px;
+  border: 1px solid transparent;
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+}
+.submit { background: var(--vsc-button-bg); color: #fff; }
+.submit:hover:not(:disabled) { background: var(--vsc-button-hover); }
+.submit:disabled { opacity: 0.5; cursor: default; }
+.reset, .skip { background: var(--vsc-button2-bg); color: var(--vsc-fg); }
+.reset:hover, .skip:hover { background: var(--vsc-hover); }
+.fillRow { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.fillPrompt { font-family: var(--ifm-font-family-monospace); color: var(--vsc-blue-text); }
+.fill {
+  flex: 1;
+  min-width: 14rem;
+  font-family: var(--ifm-font-family-monospace);
+  font-size: 14px;
+  padding: 5px 8px;
+  border: 1px solid var(--vsc-border);
+  border-radius: 2px;
+  background: var(--vsc-input-bg);
+  color: inherit;
+  outline: none;
+}
+.fill:focus { border-color: var(--vsc-accent); }
+.fillRow .submit { margin-top: 0; }
+.order { margin: 0; padding-left: 1.6rem; display: flex; flex-direction: column; gap: 6px; }
+.orderItem {
+  border: 1px solid var(--vsc-border);
+  border-radius: 3px;
+  padding: 6px 8px;
+  background: var(--vsc-editor-bg);
+}
+.orderItem { display: list-item; }
+.orderText { display: inline; }
+.orderButtons { float: right; display: inline-flex; gap: 2px; }
+.orderButtons button {
+  background: none;
+  border: 1px solid var(--vsc-border);
+  color: inherit;
+  border-radius: 2px;
+  cursor: pointer;
+  padding: 0 4px;
+}
+.orderButtons button:disabled { opacity: 0.3; cursor: default; }
+.result { margin-top: 10px; padding: 10px 12px; border-radius: 3px; border-left: 3px solid; }
+.right { border-color: var(--vsc-green); background: var(--vsc-green-bg); }
+.wrong { border-color: var(--vsc-red); background: var(--vsc-red-bg); }
+.verdict { font-weight: 700; margin: 0 0 4px; }
+.exp { margin: 4px 0 0; font-size: 14px; }
+.ref { margin: 6px 0 0; font-size: 13px; }
+.summary {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 16px;
+  font-size: 14px;
+}
+.actions { display: flex; gap: 8px; }
+.actions button { margin-top: 0; }
+.passText { color: var(--vsc-green); }
+.failText { color: var(--vsc-red); }

@@ -1,0 +1,36 @@
+---
+title: E2E の試験ページ
+sidebar_label: E2E の試験ページ
+---
+
+import Quiz from '@site/src/components/Quiz';
+import Terminal from '@site/src/components/Terminal';
+import q from '@site/quiz/e2e-test.json';
+import s from '@site/quiz/e2e-s01.json';
+
+# E2E の試験ページ
+
+:::tip[このページのポイント]
+試験用のページです。
+:::
+
+```mermaid
+flowchart LR
+  A[箱 A] --> B[箱 B]
+```
+
+<div id="sim">
+<Terminal
+  scenario={{
+    prompt: '$ ',
+    steps: [
+      {task: '一つ目', accept: ['terraform init'], output: ['init-done'], hint: 'ヒント一', wrong: '違う操作'},
+      {task: '二つ目', accept: ['echo two'], output: ['two-done']},
+    ],
+  }}
+/>
+</div>
+
+<div id="small"><Quiz data={s} /></div>
+
+<div id="main"><Quiz data={q} /></div>
